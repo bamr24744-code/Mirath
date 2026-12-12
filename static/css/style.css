@@ -1,0 +1,587 @@
+/* ============================================
+   Egyptian Inheritance Simulator - Modern Design
+   ============================================ */
+
+/* ===== المتغيرات الأساسية ===== */
+:root {
+    --primary-color: #2c5f2d;      /* أخضر إسلامي داكن */
+    --secondary-color: #97bc62;    /* أخضر فاتح */
+    --accent-color: #d4af37;       /* ذهبي */
+    --danger-color: #c0392b;
+    --success-color: #27ae60;
+    --warning-color: #f39c12;
+    --info-color: #3498db;
+    
+    --bg-color: #f5f1e8;           /* خلفية كريمية */
+    --card-bg: #ffffff;
+    --text-color: #2c3e50;
+    --text-muted: #7f8c8d;
+    --border-color: #e0d9c6;
+    
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.12);
+    
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    
+    --font-family: 'Cairo', sans-serif;
+}
+
+/* ===== إعادة التعيين العامة ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    min-height: 100vh;
+    direction: rtl;
+}
+
+/* ===== الشريط العلوي ===== */
+.app-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.app-header .subtitle {
+    opacity: 0.9;
+    font-size: 1rem;
+}
+
+/* ===== الحاوية الرئيسية ===== */
+.app-container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+/* ===== شريط التقدم ===== */
+.step-indicator {
+    display: flex;
+    justify-content: space-between;
+    background: var(--card-bg);
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 2rem;
+    overflow-x: auto;
+}
+
+.step-item {
+    flex: 1;
+    text-align: center;
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: var(--radius-sm);
+    min-width: 100px;
+}
+
+.step-item:hover {
+    background: var(--bg-color);
+}
+
+.step-item.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.step-item.completed {
+    background: var(--secondary-color);
+    color: white;
+}
+
+.step-number {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.step-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ===== حاوية الخطوة ===== */
+.step-container {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 2rem;
+}
+
+.step-title-main {
+    color: var(--primary-color);
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 3px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+    display: inline-block;
+}
+
+.step-description {
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+/* ===== نموذج البيانات المالية ===== */
+.financial-form {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.form-group label i {
+    color: var(--accent-color);
+    margin-left: 0.5rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-family: var(--font-family);
+    transition: all 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1);
+}
+
+.net-estate-box {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.net-label {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.net-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* ===== القضايا التجريبية ===== */
+.sample-cases-section {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 2px dashed var(--border-color);
+}
+
+.sample-cases-section h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.sample-cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.sample-case-card {
+    background: var(--bg-color);
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.sample-case-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.case-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-color);
+}
+
+.case-value {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* ===== شبكة الورثة ===== */
+.heirs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+/* ===== بطاقة وارث ===== */
+.heir-card {
+    background: var(--bg-color);
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.heir-card:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.heir-card.selected {
+    background: #e8f5e9;
+    border-color: var(--success-color);
+}
+
+.heir-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.heir-header input[type="checkbox"],
+.heir-header input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-color);
+}
+
+.heir-label {
+    flex: 1;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.tooltip-icon {
+    color: var(--info-color);
+    cursor: help;
+    font-size: 1.1rem;
+}
+
+.heir-count {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border-color);
+}
+
+.heir-count label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.heir-count input {
+    width: 80px;
+    padding: 0.4rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    text-align: center;
+    font-family: var(--font-family);
+}
+
+/* ===== صندوق المعلومات ===== */
+.info-box {
+    background: #e3f2fd;
+    border-right: 4px solid var(--info-color);
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.info-box i {
+    color: var(--info-color);
+    font-size: 1.25rem;
+}
+
+/* ===== أزرار التنقل ===== */
+.navigation-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.btn-primary, .btn-secondary, .btn-success {
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: var(--font-family);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1e4620;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 2px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+    border-color: var(--primary-color);
+}
+
+.btn-success {
+    background: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #229954;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== صفحة النتائج ===== */
+.results-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.summary-item {
+    background: var(--bg-color);
+    padding: 1.25rem;
+    border-radius: var(--radius-sm);
+    text-align: center;
+}
+
+.summary-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.status-badge.summary-value {
+    background: var(--accent-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-sm);
+    display: inline-block;
+}
+
+/* ===== جدول النتائج ===== */
+.results-table-container {
+    overflow-x: auto;
+    margin-bottom: 2rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card-bg);
+}
+
+.results-table th {
+    background: var(--primary-color);
+    color: white;
+    padding: 1rem;
+    text-align: right;
+    font-weight: 600;
+}
+
+.results-table td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.results-table tr:hover {
+    background: var(--bg-color);
+}
+
+.blocked-row {
+    opacity: 0.6;
+    background: #f8f8f8;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.eligible {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-badge.blocked {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.reason-cell {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.pct-cell {
+    font-weight: 600;
+    color: var(--info-color);
+}
+
+.amount-cell {
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.results-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* ===== شاشات التحميل والخطأ ===== */
+.loading-screen, .error-screen, .empty-results {
+    text-align: center;
+    padding: 4rem 2rem;
+}
+
+.loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--border-color);
+    border-top-color: var(--primary-color);
+    border-radius: 50%;
+    margin: 0 auto 1.5rem;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.error-screen i, .empty-results i {
+    font-size: 4rem;
+    color: var(--danger-color);
+    margin-bottom: 1rem;
+}
+
+/* ===== Toast الإشعارات ===== */
+.toast {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: var(--card-bg);
+    padding: 1rem 1.5rem;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 9999;
+    transition: transform 0.3s;
+    min-width: 300px;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast-success {
+    border-right: 4px solid var(--success-color);
+}
+
+.toast-success i { color: var(--success-color); }
+
+.toast-error {
+    border-right: 4px solid var(--danger-color);
+}
+
+.toast-error i { color: var(--danger-color); }
+
+.toast-info {
+    border-right: 4px solid var(--info-color);
+}
+
+.toast-info i { color: var(--info-color); }
+
+/* ===== الشريط السفلي ===== */
+.app-footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}
+
+/* ===== التجاوب (Responsive) ===== */
+@media (max-width: 768px) {
+    .app-header h1 { font-size: 1.5rem; }
+    .step-container { padding: 1.25rem; }
+    .step-title-main { font-size: 1.35rem; }
+    .heirs-grid { grid-template-columns: 1fr; }
+    .navigation-buttons { flex-direction: column; }
+    .btn-primary, .btn-secondary, .btn-success { width: 100%; justify-content: center; }
+    .results-actions { flex-direction: column; }
+}
