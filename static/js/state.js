@@ -121,6 +121,7 @@ function resetAll() {
 /**
  * تحميل قضية تجريبية
  */
+// ✅ الكود الجديد
 function loadSampleCase(caseId) {
     const sampleCase = appState.sampleCases.find(c => c.id === caseId);
     if (!sampleCase) return;
@@ -133,6 +134,12 @@ function loadSampleCase(caseId) {
     
     // تحميل الورثة المختارين
     appState.selectedHeirs = { ...sampleCase.heirs_data };
+    
+    // ✅ حساب الميراث فوراً قبل الانتقال للنتيجة
+    const heirsInput = gatherHeirsForEngine();
+    if (heirsInput.length > 0 && appState.financials.netEstate > 0) {
+        appState.calculationResult = calculateMirath(heirsInput, appState.financials.netEstate);
+    }
     
     // الانتقال للخطوة الأخيرة (النتيجة)
     appState.currentStep = appState.totalSteps;

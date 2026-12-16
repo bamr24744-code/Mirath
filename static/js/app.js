@@ -104,6 +104,7 @@ async function loadSampleCases() {
  */
 window.goToStep = goToStep;
 window.goToNextStep = goToNextStep;
+window.handleFinancialChange = handleFinancialChange;
 window.goToPreviousStep = goToPreviousStep;
 window.resetAll = resetAll;
 window.loadSampleCase = loadSampleCase;

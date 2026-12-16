@@ -139,10 +139,12 @@ function renderStep1_Financials() {
                         <i class="fas fa-money-bill-wave"></i>
                         قيمة التركة الإجمالية (جنيه)
                     </label>
+                    <!-- ✅ الكود الجديد: استخدام onchange بدلاً من oninput -->
                     <input type="number" id="estateValue" 
                            value="${estateValue || ''}" 
                            placeholder="مثال: 500000"
-                           min="0" step="1000">
+                           min="0" step="1000"
+                           onchange="handleFinancialChange('estateValue', this.value)">
                 </div>
                 
                 <div class="form-group">
@@ -151,9 +153,10 @@ function renderStep1_Financials() {
                         الديون المستحقة على المتوفى (جنيه)
                     </label>
                     <input type="number" id="debtsValue" 
-                           value="${debtsValue || ''}" 
-                           placeholder="مثال: 50000"
-                           min="0" step="1000">
+                        value="${debtsValue || ''}" 
+                        placeholder="مثال: 50000"
+                        min="0" step="1000"
+                        onchange="handleFinancialChange('debtsValue', this.value)">
                 </div>
                 
                 <div class="form-group">
@@ -162,9 +165,10 @@ function renderStep1_Financials() {
                         الوصية الواجبة أو الاختيارية (جنيه)
                     </label>
                     <input type="number" id="bequestValue" 
-                           value="${bequestValue || ''}" 
-                           placeholder="مثال: 20000"
-                           min="0" step="1000">
+                        value="${bequestValue || ''}" 
+                        placeholder="مثال: 20000"
+                        min="0" step="1000"
+                        onchange="handleFinancialChange('bequestValue', this.value)">
                 </div>
                 
                 <div class="net-estate-box">
@@ -579,30 +583,22 @@ function showToast(message, type = 'info') {
 /**
  * ربط الأحداث بعد حقن HTML
  */
+// ✅ الكود الجديد: دالة مبسطة بدون event listeners متكررة
 function attachEventListeners() {
-    // ربط حقول البيانات المالية
-    const estateInput = document.getElementById('estateValue');
-    const debtsInput = document.getElementById('debtsValue');
-    const bequestInput = document.getElementById('bequestValue');
+    // لا حاجة لربط الأحداث هنا، لأنها مربوطة مباشرة في HTML عبر onchange
+    // هذه الدالة يمكن توسعتها لاحقاً لإضافة أحداث أخرى
+}
+
+// 🆕 دالة جديدة لمعالجة التغييرات المالية (تُستدعى من HTML)
+function handleFinancialChange(field, value) {
+    // منع القيم السالبة
+    const numValue = Math.max(0, parseFloat(value) || 0);
     
-    if (estateInput) {
-        estateInput.addEventListener('input', (e) => {
-            updateFinancials('estateValue', e.target.value);
-            updateNetEstateDisplay();
-        });
-    }
-    if (debtsInput) {
-        debtsInput.addEventListener('input', (e) => {
-            updateFinancials('debtsValue', e.target.value);
-            updateNetEstateDisplay();
-        });
-    }
-    if (bequestInput) {
-        bequestInput.addEventListener('input', (e) => {
-            updateFinancials('bequestValue', e.target.value);
-            updateNetEstateDisplay();
-        });
-    }
+    // تحديث الحالة
+    updateFinancials(field, numValue);
+    
+    // تحديث عرض صافي التركة فقط (بدون إعادة رسم الصفحة كاملة)
+    updateNetEstateDisplay();
 }
 
 /**

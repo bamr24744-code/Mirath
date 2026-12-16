@@ -76,7 +76,13 @@ def load_sample_cases(cursor):
     
     try:
         with open(SAMPLE_CASES_PATH, 'r', encoding='utf-8') as f:
-            sample_cases = json.load(f)
+            # ✅ الكود الجديد
+            data = json.load(f)
+            # التعامل مع البنية الصحيحة: {"cases": [...]}
+            sample_cases = data.get('cases', []) if isinstance(data, dict) else data
+
+        # منع الإدراج المكرر: احذف العينات القديمة أولاً
+        cursor.execute("DELETE FROM cases WHERE case_status = 'sample'")
         
         for case in sample_cases:
             cursor.execute('''
@@ -98,7 +104,6 @@ def load_sample_cases(cursor):
         print(f"✅ تم تحميل {len(sample_cases)} قضية تجريبية")
     except Exception as e:
         print(f"❌ خطأ في تحميل القضايا التجريبية: {e}")
-
 # ============================================
 # 4. دوال CRUD للقضايا
 # ============================================

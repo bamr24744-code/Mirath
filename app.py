@@ -22,13 +22,7 @@ SAMPLE_CASES_PATH = os.path.join('data', 'sample_cases.json')
 # ============================================
 # 2. تهيئة قاعدة البيانات عند بدء التشغيل
 # ============================================
-@app.before_request
-def before_first_request():
-    """تهيئة قاعدة البيانات وتحميل القضايا التجريبية عند أول طلب"""
-    if not os.path.exists('mirath.db'):
-        init_db()
-        print("✅ تم إنشاء قاعدة البيانات وتحميل القضايا التجريبية")
-
+# تم الحذف 
 # ============================================
 # 3. Routes: تقديم ملفات الواجهة الأمامية
 # ============================================
@@ -201,7 +195,16 @@ def get_single_case(case_id):
 # ============================================
 # 7. نقطة البداية (Entry Point)
 # ============================================
+# ✅ الكود الجديد
+# ✅ الكود الجديد
 if __name__ == '__main__':
+    # تهيئة قاعدة البيانات دائماً (للتأكد من وجود الجداول)
+    try:
+        init_db()
+        print("✅ تم التحقق من قاعدة البيانات")
+    except Exception as e:
+        print(f"❌ خطأ في تهيئة قاعدة البيانات: {e}")
+    
     print("🚀 تشغيل خادم محاكي المواريث...")
     print("📍 الرابط: http://localhost:5000")
     print("📡 API endpoints:")
@@ -210,3 +213,24 @@ if __name__ == '__main__':
     print("   GET  /api/cases          - قائمة القضايا المحفوظة")
     print("   POST /api/cases          - حفظ قضية جديدة")
     app.run(debug=True, port=5000)
+
+
+
+
+
+# if __name__ == '__main__':
+#     # تهيئة قاعدة البيانات قبل بدء التشغيل (بديل عن before_first_request)
+#     if not os.path.exists('mirath.db'):
+#         init_db()
+#         print("✅ تم إنشاء قاعدة البيانات وتحميل القضايا التجريبية")
+#     else:
+#         print("✅ قاعدة البيانات موجودة مسبقاً")
+    
+#     print("🚀 تشغيل خادم محاكي المواريث...")
+#     print("📍 الرابط: http://localhost:5000")
+#     print("📡 API endpoints:")
+#     print("   GET  /api/heirs          - جلب بيانات الورثة")
+#     print("   GET  /api/sample-cases   - جلب القضايا التجريبية")
+#     print("   GET  /api/cases          - قائمة القضايا المحفوظة")
+#     print("   POST /api/cases          - حفظ قضية جديدة")
+#     app.run(debug=True, port=5000)
