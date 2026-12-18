@@ -590,27 +590,39 @@ function attachEventListeners() {
 }
 
 // 🆕 دالة جديدة لمعالجة التغييرات المالية (تُستدعى من HTML)
+
 function handleFinancialChange(field, value) {
     // منع القيم السالبة
     const numValue = Math.max(0, parseFloat(value) || 0);
     
-    // تحديث الحالة
-    updateFinancials(field, numValue);
+    // تحديث الحالة مباشرة
+    appState.financials[field] = numValue;
     
-    // تحديث عرض صافي التركة فقط (بدون إعادة رسم الصفحة كاملة)
+    // حساب صافي التركة
+    appState.financials.netEstate = Math.max(
+        0,
+        appState.financials.estateValue - 
+        appState.financials.debtsValue - 
+        appState.financials.bequestValue
+    );
+    
+    // ✅ تحديث عرض صافي التركة فقط (بدون إعادة رسم الصفحة كاملة)
     updateNetEstateDisplay();
 }
 
-/**
- * تحديث عرض صافي التركة فقط (بدون إعادة رسم كامل)
- */
+// ✅ دالة محدّثة تحافظ على التركيز في الحقل
 function updateNetEstateDisplay() {
     const netValueElement = document.querySelector('.net-value');
     if (netValueElement) {
         netValueElement.textContent = appState.financials.netEstate.toLocaleString('ar-EG') + ' جنيه';
     }
+    
+    // ✅ حفظ التركيز في الحقل النشط
+    const activeElement = document.activeElement;
+    if (activeElement && activeElement.tagName === 'INPUT') {
+        // التركيز محفوظ تلقائياً لأننا لم نعد رسم الصفحة
+    }
 }
-
 /**
  * معالجة تبديل اختيار وارث
  */

@@ -68,22 +68,23 @@ def init_db():
 # ============================================
 # 3. تحميل القضايا التجريبية من JSON
 # ============================================
-def load_sample_cases(cursor):
+# ❌ الكود الحالي (ينقصه commit)
+# ✅ الكود المصحح
+def load_sample_cases(cursor, conn):
     """تحميل القضايا التجريبية من ملف sample_cases.json"""
     if not os.path.exists(SAMPLE_CASES_PATH):
         print("⚠️ ملف sample_cases.json غير موجود - تم التخطي")
-        return
+        return 0
     
     try:
         with open(SAMPLE_CASES_PATH, 'r', encoding='utf-8') as f:
-            # ✅ الكود الجديد
             data = json.load(f)
-            # التعامل مع البنية الصحيحة: {"cases": [...]}
             sample_cases = data.get('cases', []) if isinstance(data, dict) else data
-
+        
         # منع الإدراج المكرر: احذف العينات القديمة أولاً
         cursor.execute("DELETE FROM cases WHERE case_status = 'sample'")
         
+        # ✅ إدراج العينات الجديدة
         for case in sample_cases:
             cursor.execute('''
                 INSERT INTO cases 
@@ -101,9 +102,19 @@ def load_sample_cases(cursor):
                 case.get('case_status', 'sample')
             ))
         
-        print(f"✅ تم تحميل {len(sample_cases)} قضية تجريبية")
+        # ✅ commit هنا - هذا هو الإصلاح الجوهري
+        conn.commit()
+        
+        # ✅ التحقق من العدد الفعلي المحفوظ
+        cursor.execute("SELECT COUNT(*) FROM cases WHERE case_status = 'sample'")
+        actual_count = cursor.fetchone()[0]
+        print(f"✅ تم تحميل {actual_count} قضية تجريبية (من {len(sample_cases)} في الملف)")
+        
+        return actual_count
     except Exception as e:
         print(f"❌ خطأ في تحميل القضايا التجريبية: {e}")
+        conn.rollback()  # ✅ التراجع عند الخطأ
+        return 0
 # ============================================
 # 4. دوال CRUD للقضايا
 # ============================================

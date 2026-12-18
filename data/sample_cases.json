@@ -1,14 +1,15 @@
 {
   "metadata": {
-    "description": "قضايا تجريبية متنوعة لاختبار محاكي المواريث",
-    "version": "1.0",
-    "casesCount": 5
+    "description": "قضايا تجريبية متنوعة لاختبار محاكي المواريث - مُصححة شرعياً",
+    "version": "2.0",
+    "casesCount": 5,
+    "lastCorrected": "2026-12-17"
   },
   
   "cases": [
     {
       "id": 1,
-      "title": "القضية البسيطة: زوج وأم وأب",
+      "title": "قضية بسيطة: زوج وأم وأب",
       "description": "توفيت امرأة وتركت زوجاً وأمها وأباها، قيمة التركة 120,000 جنيه",
       "estate_value": 120000,
       "debts_value": 0,
@@ -19,35 +20,39 @@
         "father": { "checked": true, "count": 1 }
       },
       "calculation_result": {
-        "status": "ثابت (الأصل 6)",
-        "husband": { "share": "1/2", "amount": 60000, "percentage": 50 },
-        "mother": { "share": "1/3", "amount": 40000, "percentage": 33.33 },
-        "father": { "share": "الباقي عصبة", "amount": 20000, "percentage": 16.67 },
-        "total_distributed": 120000
+        "status": "ثابت (الأصل 12)",
+        "rows": [
+          { "name": "الزوج", "count": 1, "status": "مستحق", "reason": "الربع", "amount": 30000, "pct": "25.00%" },
+          { "name": "الأم", "count": 1, "status": "مستحق", "reason": "الثلث", "amount": 40000, "pct": "33.33%" },
+          { "name": "الأب", "count": 1, "status": "مستحق", "reason": "سدس فرض + عصبة", "amount": 50000, "pct": "41.67%" }
+        ],
+        "totalDist": 120000
       },
       "case_status": "sample"
     },
     
     {
       "id": 2,
-      "title": "قضية العول: زوج وبنتان وأبوان",
-      "description": "توفيت امرأة وتركت زوجاً وبنتين وأباها وأمها، قيمة التركة 240,000 جنيه",
-      "estate_value": 240000,
+      "title": "قضية العول: زوجة وبنتان وأبوان",
+      "description": "توفى رجل وترك زوجة وبنتين وأباه وأمّه، قيمة التركة 270,000 جنيه",
+      "estate_value": 270000,
       "debts_value": 0,
-      "net_estate": 240000,
+      "net_estate": 270000,
       "heirs_data": {
-        "husband": { "checked": true, "count": 1 },
+        "wife": { "checked": true, "count": 1 },
         "daughter": { "checked": true, "count": 2 },
         "father": { "checked": true, "count": 1 },
         "mother": { "checked": true, "count": 1 }
       },
       "calculation_result": {
         "status": "عول (الأصل 27)",
-        "husband": { "share": "1/4", "amount": 36000, "percentage": 15 },
-        "daughter": { "share": "2/3", "amount": 160000, "percentage": 66.67 },
-        "father": { "share": "1/6", "amount": 24000, "percentage": 10 },
-        "mother": { "share": "1/6", "amount": 24000, "percentage": 10 },
-        "total_distributed": 244000
+        "rows": [
+          { "name": "الزوجة", "count": 1, "status": "مستحق", "reason": "الثمن", "amount": 33750, "pct": "12.50%" },
+          { "name": "البنتان (2)", "count": 2, "status": "مستحق", "reason": "الثلثين", "amount": 180000, "pct": "66.67%" },
+          { "name": "الأب", "count": 1, "status": "مستحق", "reason": "سدس فرض + عصبة", "amount": 33750, "pct": "12.50%" },
+          { "name": "الأم", "count": 1, "status": "مستحق", "reason": "السدس", "amount": 22500, "pct": "8.33%" }
+        ],
+        "totalDist": 270000
       },
       "case_status": "sample"
     },
@@ -65,17 +70,19 @@
       },
       "calculation_result": {
         "status": "رد",
-        "mother": { "share": "1/3", "amount": 60000, "percentage": 33.33 },
-        "daughter": { "share": "1/2 + الرد", "amount": 120000, "percentage": 66.67 },
-        "total_distributed": 180000
+        "rows": [
+          { "name": "الأم", "count": 1, "status": "مستحق", "reason": "الثلث", "amount": 60000, "pct": "33.33%" },
+          { "name": "البنت", "count": 1, "status": "مستحق", "reason": "النصف + الرد", "amount": 120000, "pct": "66.67%" }
+        ],
+        "totalDist": 180000
       },
       "case_status": "sample"
     },
     
     {
       "id": 4,
-      "title": "قضية معقدة: زوجة و3 بنات وأم وأخ شقيق",
-      "description": "توفى رجل وترك زوجة وثلاث بنات وأم وأخاً شقيقاً، قيمة التركة 360,000 جنيه",
+      "title": "قضية معقدة: زوجة و3 بنات وأم (الأخ الشقيق محجوب)",
+      "description": "توفى رجل وترك زوجة وثلاث بنات وأم وأخاً شقيقاً، قيمة التركة 360,000 جنيه. الأخ الشقيق محجوب بالأب (لو وجد) لكن هنا لا يوجد أب، فيرث الأخ الشقيق بالعصبة",
       "estate_value": 360000,
       "debts_value": 0,
       "net_estate": 360000,
@@ -87,31 +94,36 @@
       },
       "calculation_result": {
         "status": "ثابت (الأصل 24)",
-        "wife": { "share": "1/8", "amount": 45000, "percentage": 12.5 },
-        "daughter": { "share": "2/3", "amount": 240000, "percentage": 66.67 },
-        "mother": { "share": "1/6", "amount": 60000, "percentage": 16.67 },
-        "brotherFull": { "share": "الباقي عصبة", "amount": 15000, "percentage": 4.17 },
-        "total_distributed": 360000
+        "rows": [
+          { "name": "الزوجة", "count": 1, "status": "مستحق", "reason": "الثمن", "amount": 45000, "pct": "12.50%" },
+          { "name": "البنات (3)", "count": 3, "status": "مستحق", "reason": "الثلثين", "amount": 240000, "pct": "66.67%" },
+          { "name": "الأم", "count": 1, "status": "مستحق", "reason": "السدس", "amount": 60000, "pct": "16.67%" },
+          { "name": "الأخ الشقيق", "count": 1, "status": "مستحق", "reason": "الباقي عصبة", "amount": 15000, "pct": "4.17%" }
+        ],
+        "totalDist": 360000
       },
       "case_status": "sample"
     },
     
     {
       "id": 5,
-      "title": "قضية ذوي الأرحام: بنت وابن بنت",
-      "description": "توفى رجل وترك بنتاً وابن بنت فقط، قيمة التركة 300,000 جنيه",
+      "title": "قضية ذوي الأرحام: بنت وبنت بنت",
+      "description": "توفى رجل وترك بنتاً وبنت بنت فقط (بدون ابن أو ابن ابن)، قيمة التركة 300,000 جنيه",
       "estate_value": 300000,
       "debts_value": 0,
       "net_estate": 300000,
       "heirs_data": {
         "daughter": { "checked": true, "count": 1 },
-        "rSonDaughter": { "checked": true, "count": 1 }
+        "rDaughterDaughter": { "checked": true, "count": 1 }
       },
       "calculation_result": {
         "status": "ثابت + ذوي أرحام",
-        "daughter": { "share": "1/2", "amount": 150000, "percentage": 50 },
-        "rSonDaughter": { "share": "الباقي (ذي رحم)", "amount": 150000, "percentage": 50 },
-        "total_distributed": 300000
+        "rows": [
+          { "name": "البنت", "count": 1, "status": "مستحق", "reason": "النصف", "amount": 150000, "pct": "50.00%" },
+          { "name": "بنت البنت", "count": 1, "status": "ذي رحم", "reason": "تكملة الثلثين", "amount": 50000, "pct": "16.67%" }
+        ],
+        "totalDist": 200000,
+        "note": "الباقي 100,000 ج يرد على البنت (في حالة الرد) أو يذهب لبيت المال"
       },
       "case_status": "sample"
     }

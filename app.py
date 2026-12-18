@@ -13,16 +13,33 @@ from database import init_db, save_case, get_all_cases, get_case_by_id
 # 1. إعداد التطبيق (App Configuration)
 # ============================================
 app = Flask(__name__, static_folder='static')
-CORS(app)  # السماح بالاتصال من المتصفح
+CORS(app)
 
 # مسار ملف بيانات الورثة
 HEIRS_DATA_PATH = os.path.join('data', 'heirs.json')
 SAMPLE_CASES_PATH = os.path.join('data', 'sample_cases.json')
 
 # ============================================
-# 2. تهيئة قاعدة البيانات عند بدء التشغيل
+# 2. ✅ تهيئة قاعدة البيانات عند استيراد التطبيق
 # ============================================
-# تم الحذف 
+# هذا يضمن تهيئة DB في جميع طرق التشغيل:
+# - python app.py
+# - flask run
+# - gunicorn app:app
+# - أي خادم WSGI آخر
+
+def initialize_database():
+    """تهيئة قاعدة البيانات - تُستدعى عند استيراد التطبيق"""
+    try:
+        init_db()
+        print("✅ تم التحقق من قاعدة البيانات وتحميل العينات")
+    except Exception as e:
+        print(f"❌ خطأ في تهيئة قاعدة البيانات: {e}")
+        print("⚠️ التطبيق سيستمر، لكن عمليات قاعدة البيانات قد تفشل")
+
+# ✅ استدعاء التهيئة عند استيراد الملف (يعمل مع جميع طرق التشغيل)
+initialize_database()
+
 # ============================================
 # 3. Routes: تقديم ملفات الواجهة الأمامية
 # ============================================
@@ -35,7 +52,6 @@ def serve_frontend():
 def serve_static(filename):
     """تقديم ملفات CSS و JS والأيقونات"""
     return send_from_directory('static', filename)
-
 # ============================================
 # 4. Routes: API لجلب بيانات الورثة
 # ============================================
@@ -195,16 +211,7 @@ def get_single_case(case_id):
 # ============================================
 # 7. نقطة البداية (Entry Point)
 # ============================================
-# ✅ الكود الجديد
-# ✅ الكود الجديد
 if __name__ == '__main__':
-    # تهيئة قاعدة البيانات دائماً (للتأكد من وجود الجداول)
-    try:
-        init_db()
-        print("✅ تم التحقق من قاعدة البيانات")
-    except Exception as e:
-        print(f"❌ خطأ في تهيئة قاعدة البيانات: {e}")
-    
     print("🚀 تشغيل خادم محاكي المواريث...")
     print("📍 الرابط: http://localhost:5000")
     print("📡 API endpoints:")
@@ -213,8 +220,6 @@ if __name__ == '__main__':
     print("   GET  /api/cases          - قائمة القضايا المحفوظة")
     print("   POST /api/cases          - حفظ قضية جديدة")
     app.run(debug=True, port=5000)
-
-
 
 
 
